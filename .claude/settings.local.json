@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(sudo -S docker compose up --build)",
+      "Bash(sudo -S docker system prune -af)",
+      "Bash(sudo -S docker compose build --no-cache --progress=plain)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

@@ -14,5 +14,3 @@ test
 .prettierrc
 eslint.config.mjs
 tsconfig.tsbuildinfo
-old
-src-old

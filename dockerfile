@@ -2,8 +2,8 @@ FROM node:20 AS build
 
 WORKDIR /app
 
-COPY package*.json ./
-RUN npm install
+COPY package.json package-lock.json ./
+RUN npm ci --verbose
 
 COPY tsconfig*.json nest-cli.json ./
 COPY src ./src

@@ -13,7 +13,7 @@ export class LoginDto {
 
     @IsString()
     @IsNotEmpty({ message: 'Password is required!' })
-    @MinLength(10, { message: 'Password must be at least 10 characters long!' })
+    @MinLength(4, { message: 'Password must be at least 4 characters long!' })
     password: string
 }
 
