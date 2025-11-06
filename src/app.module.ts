@@ -47,7 +47,7 @@ import { seedDatabase } from './database/seeds/seed';
   ],
 })
 export class AppModule implements OnModuleInit {
-  constructor(private dataSource: DataSource) {}
+  constructor(private dataSource: DataSource) { }
 
   async onModuleInit() {
     await this.runMigrationsAndSeeds();

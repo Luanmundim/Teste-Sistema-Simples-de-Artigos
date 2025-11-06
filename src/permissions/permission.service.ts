@@ -8,7 +8,7 @@ export class PermissionService {
   constructor(
     @InjectRepository(Permission)
     private permissionsRepository: Repository<Permission>,
-  ) {}
+  ) { }
 
   async findAll(): Promise<Permission[]> {
     return this.permissionsRepository.find({

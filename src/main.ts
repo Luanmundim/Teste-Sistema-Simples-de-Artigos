@@ -25,21 +25,8 @@ async function server() {
 
   const port = process.env.PORT || 3000;
   await app.listen(port);
-  
+
   console.log(`Application is running on: http://localhost:${port}/api`);
-  console.log(`API Endpoints:`);
-  console.log(`POST   /api/auth/login`);
-  console.log(`GET    /api/permissions`);
-  console.log(`POST   /api/users`);
-  console.log(`GET    /api/users`);
-  console.log(`GET    /api/users/:id`);
-  console.log(`PATCH  /api/users/:id`);
-  console.log(`DELETE /api/users/:id`);
-  console.log(`POST   /api/articles`);
-  console.log(`GET    /api/articles`);
-  console.log(`GET    /api/articles/:id`);
-  console.log(`PATCH  /api/articles/:id`);
-  console.log(`DELETE /api/articles/:id`);
 }
 
 server();

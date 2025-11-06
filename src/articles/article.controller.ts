@@ -1,15 +1,15 @@
-import { 
-  Controller, 
-  Get, 
-  Post, 
-  Body, 
-  Patch, 
-  Param, 
-  Delete,
-  UseGuards,
-  HttpCode,
-  HttpStatus,
-  ParseUUIDPipe
+import {
+    Controller,
+    Get,
+    Post,
+    Body,
+    Patch,
+    Param,
+    Delete,
+    UseGuards,
+    HttpCode,
+    HttpStatus,
+    ParseUUIDPipe
 } from '@nestjs/common';
 import { ArticleService } from './articles.service';
 import { CreateArticleDto, UpdateArticleDto } from './dto/article.dto';
@@ -19,27 +19,27 @@ import { CurrentUser } from '../auth/decorators/current-user.decorator';
 
 @Controller('articles')
 @UseGuards(PermissionGuard)
-export class ArticleController{
-    constructor(private readonly articlesService: ArticleService){}
+export class ArticleController {
+    constructor(private readonly articlesService: ArticleService) { }
 
     @Post()
     @Permissions('admin', 'editor')
     async create(
         @Body() CreateArticleDto: CreateArticleDto,
         @CurrentUser() user: any,
-    ){
+    ) {
         return this.articlesService.create(CreateArticleDto, user)
     }
 
     @Get()
     @Permissions('admin', 'editor', 'reader')
-    async findAll(){
+    async findAll() {
         return this.articlesService.findAll();
     }
 
     @Get(':id')
     @Permissions('admin', 'editor', 'reader')
-    async findOne(@Param('id', ParseUUIDPipe) id: string){
+    async findOne(@Param('id', ParseUUIDPipe) id: string) {
         return this.articlesService.findOne(id)
     }
 
@@ -49,7 +49,7 @@ export class ArticleController{
         @Param('id', ParseUUIDPipe) id: string,
         @Body() UpdateArticleDto: UpdateArticleDto,
         @CurrentUser() user: any,
-    ){
+    ) {
         return this.articlesService.update(id, UpdateArticleDto, user)
     }
 
@@ -59,7 +59,7 @@ export class ArticleController{
     async remove(
         @Param('id', ParseUUIDPipe) id: string,
         @CurrentUser() user: any,
-    ){
+    ) {
         await this.articlesService.remove(id, user);
     }
 }

@@ -2,20 +2,20 @@ import { IsEmail, IsNotEmpty, IsString, MinLength, IsUUID, IsOptional } from 'cl
 
 export class CreateUserDto {
   @IsString()
-  @IsNotEmpty({ message: 'Nome é obrigatório' })
+  @IsNotEmpty({ message: 'Name is required!' })
   name: string;
 
-  @IsEmail({}, { message: 'Email inválido' })
-  @IsNotEmpty({ message: 'Email é obrigatório' })
+  @IsEmail({}, { message: 'Invalid Email!' })
+  @IsNotEmpty({ message: 'Email is required!' })
   email: string;
 
   @IsString()
-  @IsNotEmpty({ message: 'Senha é obrigatória' })
-  @MinLength(6, { message: 'Senha deve ter no mínimo 6 caracteres' })
+  @IsNotEmpty({ message: 'Passoword is required!' })
+  @MinLength(4, { message: 'Password must be at least 4 characters long!' })
   password: string;
 
-  @IsUUID('4', { message: 'ID de permissão inválido' })
-  @IsNotEmpty({ message: 'Permissão é obrigatória' })
+  @IsUUID('4', { message: 'Permission ID invaalid!' })
+  @IsNotEmpty({ message: 'Permission is required!' })
   permissionId: string;
 }
 
@@ -29,11 +29,11 @@ export class UpdateUserDto {
   email?: string;
 
   @IsString()
-  @MinLength(10, { message: 'Password must be at least 10 caracters!' })
+  @MinLength(14, { message: 'Password must be at least 4 caracters!' })
   @IsOptional()
   password?: string;
 
-  @IsUUID('4', { message: 'ID de permissão inválido' })
+  @IsUUID('4', { message: 'Permission ID Invalid!' })
   @IsOptional()
   permissionId?: string;
 }

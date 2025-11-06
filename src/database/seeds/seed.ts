@@ -38,8 +38,8 @@ export async function seedDatabase(dataSource: DataSource) {
   console.log('Permissions created successfully!');
 
   const adminEmail = process.env.ADMIN_EMAIL || 'root@admin.com';
-  const adminPassword = process.env.ADMIN_PASSWORD  || 'root';
-  const adminName = process.env.ADMIN_NAME  || 'Root_Admin';
+  const adminPassword = process.env.ADMIN_PASSWORD || 'root';
+  const adminName = process.env.ADMIN_NAME || 'Root_Admin';
 
   const hashedPassword = await bcrypt.hash(adminPassword, 10);
 

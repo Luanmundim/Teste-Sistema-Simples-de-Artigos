@@ -1,7 +1,7 @@
-import { 
-  Injectable, 
+import {
+  Injectable,
   NotFoundException,
-  ForbiddenException 
+  ForbiddenException
 } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
@@ -14,7 +14,7 @@ export class ArticleService {
   constructor(
     @InjectRepository(Article)
     private articlesRepository: Repository<Article>,
-  ) {}
+  ) { }
 
   async create(createArticleDto: CreateArticleDto, author: User): Promise<Article> {
     const article = this.articlesRepository.create({
@@ -47,8 +47,8 @@ export class ArticleService {
   }
 
   async update(
-    id: string, 
-    updateArticleDto: UpdateArticleDto, 
+    id: string,
+    updateArticleDto: UpdateArticleDto,
     user: any
   ): Promise<Article> {
     const article = await this.findOne(id);

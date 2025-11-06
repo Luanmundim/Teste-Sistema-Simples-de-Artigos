@@ -12,4 +12,4 @@ import { Permission } from './entities/permission.entity';
     exports: [PermissionService, TypeOrmModule],
 })
 
-export class PermissionModule {}
+export class PermissionModule { }
